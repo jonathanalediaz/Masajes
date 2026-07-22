@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centro de Bienestar | Reserva de Turnos</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f8f8;
+}
+.container{
+    max-width:450px;
+    margin:40px auto;
+    background:#fff;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+h1{
+    text-align:center;
+    color:#2b6b63;
+}
+p{
+    text-align:center;
+    color:#666;
+}
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:16px;
+    box-sizing:border-box;
+}
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:#2b6b63;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+}
+button:hover{
+    background:#22554f;
+}
+#resultado{
+    display:none;
+    margin-top:20px;
+    background:#eefdf5;
+    border-radius:10px;
+    padding:20px;
+}
+.ok{
+    color:green;
+    font-size:22px;
+    font-weight:bold;
+    text-align:center;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🌿 Centro de Bienestar</h1>
+
+<p>Reserva tu sesión de masajes.</p>
+
+<input id="nombre" placeholder="Nombre">
+<input id="apellido" placeholder="Apellido">
+<input type="date">
+<input type="time">
+
+<button onclick="reservar()">Reservar turno</button>
+
+<div id="resultado">
+
+<div class="ok">✅ ¡Reserva confirmada!</div>
+
+<p><b id="cliente"></b></p>
+
+<p>Su turno ha sido reservado correctamente.</p>
+
+<p><b>Masajista asignado:</b><br>
+Jonathan Díaz 🥵💆</p>
+
+<p><b>Tipo de sesión:</b><br>
+Masaje privado de relajación.</p>
+
+<p>📲 <b>Último paso obligatorio:</b></p>
+
+<p>
+Realice una captura de pantalla de esta confirmación y envíesela al masajista <b>Jonathan Díaz</b> para validar definitivamente su reserva.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function reservar(){
+
+let nombre=document.getElementById("nombre").value;
+let apellido=document.getElementById("apellido").value;
+
+if(nombre=="" || apellido==""){
+alert("Complete nombre y apellido.");
+return;
+}
+
+document.getElementById("cliente").innerHTML=
+"Reserva realizada a nombre de <b>"+nombre+" "+apellido+"</b>";
+
+document.getElementById("resultado").style.display="block";
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>
